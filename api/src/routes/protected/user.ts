@@ -76,6 +76,55 @@ export const userRoutes: FastifyPluginCallbackTypebox = (
   _options,
   done
 ) => {
+  fastify.get(
+    '/learning-path',
+    {
+      schema: schemas.getLearningPath
+    },
+    async (req, reply) => {
+      const logger = fastify.log.child({ req, res: reply });
+      logger.info(`User ${req.user?.id} requested learning path`);
+      
+      const user = await fastify.prisma.user.findUnique({
+        where: { id: req.user!.id },
+        select: {
+          completedChallenges: true,
+          partiallyCompletedChallenges: true,
+          savedChallenges: true,
+          currentChallengeId: true
+        }
+      });
+      
+      if (!user) {
+        logger.warn('User not found');
+        void reply.code(404);
+        return reply.send({ error: 'User not found' });
+      }
+      
+      // 简单的学习路径生成逻辑 - 可以根据需要扩展
+      const learningPath = {
+        currentProgress: user.completedChallenges.length,
+        recommendedChallenges: [
+          // 这里可以添加基于用户数据的推荐逻辑
+          { id: 'html-basics', title: 'HTML Basics', difficulty: 'beginner' },
+          { id: 'css-basics', title: 'CSS Basics', difficulty: 'beginner' },
+          { id: 'javascript-basics', title: 'JavaScript Basics', difficulty: 'beginner' }
+        ],
+        weakAreas: [
+          // 这里可以添加基于用户错误的薄弱环节分析
+          { topic: 'CSS Selectors', confidence: 65 },
+          { topic: 'JavaScript Functions', confidence: 72 }
+        ],
+        learningGoals: [
+          { id: 'front-end-cert', title: 'Front End Certification', progress: 0 },
+          { id: 'back-end-cert', title: 'Back End Certification', progress: 0 }
+        ]
+      };
+      
+      return reply.send({ learningPath });
+    }
+  );
+
   fastify.post(
     '/account/delete',
     {

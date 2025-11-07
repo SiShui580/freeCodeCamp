@@ -258,7 +258,7 @@ export function* previewChallengeSaga(action) {
     yield put(initLogs());
     yield put(initConsole(''));
   }
-  yield delay(700);
+  yield delay(300);
 
   const logProxy = yield channel();
   const proxyLogger = args => {

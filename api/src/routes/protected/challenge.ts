@@ -72,6 +72,36 @@ export const challengeRoutes: FastifyPluginCallbackTypebox = (
   done
 ) => {
   fastify.post(
+    '/error-analysis',
+    {
+      schema: schemas.errorAnalysis
+    },
+    async (req, reply) => {
+      const logger = fastify.log.child({ req, res: reply });
+      logger.info(`User ${req.user?.id} requested error analysis`);
+      
+      const { challengeId, errorCode, userCode, language } = req.body;
+      
+      // 简单的AI错题解析逻辑 - 可以替换为真实的AI模型调用
+      const analysis = {
+        errorType: 'syntax-error',
+        explanation: 'There is a syntax error in your code. Check the line number mentioned in the error message.',
+        solution: 'Make sure all parentheses, brackets, and quotes are properly closed.',
+        similarChallenges: [
+          { id: 'similar-challenge-1', title: 'Similar Challenge 1' },
+          { id: 'similar-challenge-2', title: 'Similar Challenge 2' }
+        ],
+        learningTips: [
+          'Always double-check your syntax when writing code',
+          'Use a linter to catch syntax errors early'
+        ]
+      };
+      
+      return reply.send({ analysis });
+    }
+  );
+
+  fastify.post(
     '/project-completed',
     {
       schema: schemas.projectCompleted,
@@ -160,6 +190,34 @@ export const challengeRoutes: FastifyPluginCallbackTypebox = (
         completedDate: normalizeDate(completedDate),
         points: alreadyCompleted ? points : points + 1
       });
+    }
+  );
+
+  fastify.post(
+    '/project-review',
+    {
+      schema: schemas.projectReview
+    },
+    async (req, reply) => {
+      const logger = fastify.log.child({ req, res: reply });
+      logger.info(`User ${req.user?.id} requested project review`);
+      
+      const { projectId, reviewerId, reviewContent, rating } = req.body;
+      
+      // 简单的项目评审逻辑 - 可以扩展为更复杂的评审系统
+      const review = {
+        id: `review-${Date.now()}`,
+        projectId,
+        reviewerId,
+        reviewContent,
+        rating,
+        reviewDate: new Date().toISOString(),
+        status: 'pending'
+      };
+      
+      // 这里可以添加保存评审到数据库的逻辑
+      
+      return reply.send({ review });
     }
   );
 
