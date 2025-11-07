@@ -3,3 +3,6 @@ export * from './challenge.js';
 export * from './donate.js';
 export * from './settings.js';
 export * from './user.js';
+export * from './community-question.js';
+export * from './study-group.js';
+export * from './achievement.js';

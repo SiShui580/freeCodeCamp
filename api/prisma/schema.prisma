@@ -328,3 +328,77 @@ type DailyCodingChallengeApiLanguageChallengeFiles {
   contents String
   fileKey  String
 }
+
+// ----------------------
+// Community Features
+
+// Q&A System
+model CommunityQuestion {
+  id          String             @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String             @db.ObjectId
+  title       String
+  content     String
+  tags        String[]
+  bounty      Int                @default(0)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  status      String             @default("open") // open, closed, resolved
+  views       Int                @default(0)
+  answers     CommunityAnswer[]
+  acceptedAnswerId String?       @db.ObjectId
+
+  @@index([userId], map: "communityQuestion_userId_1")
+  @@index([tags], map: "communityQuestion_tags_1")
+  @@index([createdAt], map: "communityQuestion_createdAt_1")
+}
+
+model CommunityAnswer {
+  id          String               @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String               @db.ObjectId
+  questionId  String               @db.ObjectId
+  question    CommunityQuestion    @relation(fields: [questionId], references: [id])
+  content     String
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  votes       Int                  @default(0)
+  isAccepted  Boolean              @default(false)
+
+  @@index([questionId], map: "communityAnswer_questionId_1")
+  @@index([userId], map: "communityAnswer_userId_1")
+}
+
+// Study Groups
+model StudyGroup {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String
+  tags        String[]
+  creatorId   String   @db.ObjectId
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  members     String[] @db.ObjectId
+  maxMembers  Int      @default(10)
+  status      String   @default("open") // open, closed, full
+
+  @@index([creatorId], map: "studyGroup_creatorId_1")
+  @@index([tags], map: "studyGroup_tags_1")
+  @@index([createdAt], map: "studyGroup_createdAt_1")
+}
+
+// Learning Achievement Certification
+model Achievement {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  name        String
+  description String
+  type        String // course, project, exam, challenge
+  level       String // beginner, intermediate, advanced, expert
+  date        DateTime @default(now())
+  verified    Boolean  @default(false)
+  verifierId  String? @db.ObjectId
+  certificateUrl String?
+
+  @@index([userId], map: "achievement_userId_1")
+  @@index([type], map: "achievement_type_1")
+  @@index([level], map: "achievement_level_1")
+}

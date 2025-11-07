@@ -190,6 +190,9 @@ export const build = async (
       await fastify.register(protectedRoutes.protectedCertificateRoutes);
       await fastify.register(protectedRoutes.settingRoutes);
       await fastify.register(protectedRoutes.userRoutes);
+      await fastify.register(protectedRoutes.communityQuestionRoutes);
+      await fastify.register(protectedRoutes.studyGroupRoutes);
+      await fastify.register(protectedRoutes.achievementRoutes);
     });
 
     // CSRF protection disabled:
