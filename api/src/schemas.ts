@@ -12,6 +12,8 @@ export { msTrophyChallengeCompleted } from './schemas/challenge/ms-trophy-challe
 export { projectCompleted } from './schemas/challenge/project-completed.js';
 export { saveChallenge } from './schemas/challenge/save-challenge.js';
 export { submitQuizAttempt } from './schemas/challenge/submit-quiz-attempt.js';
+export { errorAnalysis } from './schemas/challenge/error-analysis.js';
+export { projectReview } from './schemas/challenge/project-review.js';
 export { deprecatedEndpoints } from './schemas/deprecated/index.js';
 export { addDonation } from './schemas/donate/add-donation.js';
 export { chargeStripeCard } from './schemas/donate/charge-stripe-card.js';
@@ -40,6 +42,7 @@ export {
 } from './schemas/user/delete-my-account.js';
 export { deleteUserToken } from './schemas/user/delete-user-token.js';
 export { getSessionUser } from './schemas/user/get-session-user.js';
+export { getLearningPath } from './schemas/user/get-learning-path.js';
 export { postMsUsername } from './schemas/user/post-ms-username.js';
 export { reportUser } from './schemas/user/report-user.js';
 export { resetMyProgress } from './schemas/user/reset-my-progress.js';
